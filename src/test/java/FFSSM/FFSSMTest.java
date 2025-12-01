@@ -15,14 +15,14 @@ public class FFSSMTest {
         Club c = new Club(null, "ClubA");
         Licence l = new Licence(p, "L1", LocalDate.of(2020, 1, 15), c);
 
-        assertTrue(l.estValide(LocalDate.of(2020, 1, 15)), "Licence should be valid on delivery date");
-        assertTrue(l.estValide(LocalDate.of(2021, 1, 15)), "Licence should be valid exactly one year later");
-        assertFalse(l.estValide(LocalDate.of(2021, 1, 16)), "Licence should be invalid the day after one year");
+        assertTrue(l.estValide(LocalDate.of(2020, 1, 15)), "La licence doit etre valide");
+        assertTrue(l.estValide(LocalDate.of(2021, 1, 15)), "La licence doit etre valide un an après");
+        assertFalse(l.estValide(LocalDate.of(2021, 1, 16)), "La licence doit etre invalide un jour apres un an ");
     }
 
     @Test
     public void testPlongeeConformeEtNonConforme() {
-        Plongeur p1 = new Plongeur("Alice");
+        Plongeur p1 = new Plongeur("Riyad");
         Plongeur p2 = new Plongeur("Bob");
         Club club = new Club(null, "ClubX");
 
@@ -36,7 +36,7 @@ public class FFSSMTest {
         pl.ajouteParticipant(lp1);
         pl.ajouteParticipant(lp2);
 
-        assertFalse(pl.estConforme(), "Plongee should not be conforme because p2 licence is expired");
+        assertFalse(pl.estConforme(), "Plongee n'est pas conforme car la licence p2 a expirée");
 
         // Renew licence for p2
         Licence lp2new = new Licence(p2, "B2", LocalDate.of(2022, 1, 1), club);
@@ -45,7 +45,7 @@ public class FFSSMTest {
         pl2.ajouteParticipant(lp1);
         pl2.ajouteParticipant(lp2new);
 
-        assertTrue(pl2.estConforme(), "Plongee should be conforme when all licences are valid");
+        assertTrue(pl2.estConforme(), "Plongee est conforme quand toutes les licences sont valides");
     }
 
     @Test
