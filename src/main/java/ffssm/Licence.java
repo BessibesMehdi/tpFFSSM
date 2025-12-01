@@ -34,8 +34,10 @@ public class Licence {
      * @return vrai si valide à la date d
      **/
     public boolean estValide(LocalDate d) {
-         // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+         // Une licence est valide du jour de délivrance jusqu'à un an après (inclus)
+        if (d == null || delivrance == null) return false;
+        LocalDate fin = delivrance.plusYears(1);
+        return ( !d.isBefore(delivrance) ) && ( !d.isAfter(fin) );
     }
 
 }

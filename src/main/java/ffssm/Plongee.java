@@ -4,6 +4,8 @@
 package ffssm;
 
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 
 public class Plongee {
 
@@ -17,6 +19,8 @@ public class Plongee {
 
 	public int duree;
 
+	private Set<Licence> participants = new HashSet<>();
+
 	public Plongee(Site lieu, DiplomeDeMoniteur chefDePalanquee, LocalDate date, int profondeur, int duree) {
 		this.lieu = lieu;
 		this.chefDePalanquee = chefDePalanquee;
@@ -26,8 +30,9 @@ public class Plongee {
 	}
 
 	public void ajouteParticipant(Licence participant) {
-		// TODO: Implémenter cette méthode
-		throw new UnsupportedOperationException("Pas encore implémenté");
+		if (participant != null) {
+			participants.add(participant);
+		}
 	}
 
 	/**
@@ -37,8 +42,10 @@ public class Plongee {
 	 * @return vrai si la plongée est conforme
 	 */
 	public boolean estConforme() {
-		// TODO: Implémenter cette méthode
-		throw new UnsupportedOperationException("Pas encore implémenté");
+		for (Licence l : participants) {
+			if (!l.estValide(this.date)) return false;
+		}
+		return true;
 	}
 
 }
